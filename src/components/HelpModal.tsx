@@ -78,6 +78,22 @@ export const HELP_GUIDES: HelpGuide[] = [
       'בסיום מקישים על "שמור דירוג". אפשר גם להוסיף שחקן קבוע חדש בתיבה העליונה.',
     ],
   },
+  {
+    id: 'settings',
+    shortLabel: 'יצירה וניהול קבוצה',
+    title: 'יצירה וניהול קבוצה חדשה',
+    subtitle: 'התחברות, פתיחת קבוצה, הוספת שחקנים, שיתוף קישור והגדרות מנהל',
+    videoSrc: '/guides/manage-group.mp4',
+    posterSrc: '/guides/manage-group-poster.jpg',
+    width: 390,
+    height: 844,
+    steps: [
+      'מתחברים במסך הבית (באמצעות גוגל או אימייל), מזינים שם לקבוצה ומקישים "צור".',
+      'בלשונית "שחקנים" מוסיפים את שמות החברים הקבועים בקבוצה.',
+      'מקישים על "שתף" בראש המסך ושולחים את הקישור בקבוצת הוואטסאפ כדי שכולם ידרגו.',
+      'בלשונית "הגדרות קבוצה" (למנהלים בלבד) שולטים בהצגת ציונים, דרישת התחברות לדירוג, ניהול קפדני וגיבוי נתונים.',
+    ],
+  },
 ];
 
 interface HelpModalProps {
@@ -194,14 +210,17 @@ export default function HelpModal({ isOpen, onClose, defaultGuideId }: HelpModal
         <div className="overflow-y-auto p-4 space-y-4">
           {HELP_GUIDES.length > 1 && (
             <div className="grid grid-cols-2 gap-2">
-              {HELP_GUIDES.map((guide) => {
+              {HELP_GUIDES.map((guide, idx) => {
                 const isSelected = guide.id === activeGuide.id;
+                const isLastOdd = HELP_GUIDES.length % 2 === 1 && idx === HELP_GUIDES.length - 1;
                 return (
                   <button
                     key={guide.id}
                     type="button"
                     onClick={() => handleSwitchGuide(guide.id)}
                     className={`flex items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition-colors ${
+                      isLastOdd ? 'col-span-2' : ''
+                    } ${
                       isSelected
                         ? 'bg-blue-600 text-white shadow-sm'
                         : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
