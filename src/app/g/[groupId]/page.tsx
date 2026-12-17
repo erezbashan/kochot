@@ -9,9 +9,10 @@ import ManualRebalance from "@/components/ManualRebalance";
 import BenchSubstitutions from "@/components/BenchSubstitutions";
 import GroupSettingsPanel from '@/components/GroupSettingsPanel';
 import AuthModal from '@/components/AuthModal';
+import HelpModal from '@/components/HelpModal';
 import { addPlayerToGroup, removePlayerFromGroup, addGuestToGroup, submitRanking, claimPlayer } from '@/lib/firestore';
 import { useState, use } from 'react';
-import { Users, Trophy, ClipboardList, RefreshCw, Settings, LogIn, Share2, LogOut, Home } from 'lucide-react';
+import { Users, Trophy, ClipboardList, RefreshCw, Settings, LogIn, Share2, LogOut, Home, HelpCircle } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useRouter } from 'next/navigation';
 
@@ -27,6 +28,7 @@ export default function GroupPage({ params }: { params: Promise<{ groupId: strin
   const [whiteTeamIds, setWhiteTeamIds] = useState<Set<string>>(new Set());
   const [blackTeamIds, setBlackTeamIds] = useState<Set<string>>(new Set());
   const [showAuthModal, setShowAuthModal] = useState(false);
+  const [showHelpModal, setShowHelpModal] = useState(false);
   const router = useRouter();
 
   if (loading) return <div className="min-h-screen flex items-center justify-center font-bold text-xl" dir="rtl">טוען קבוצה...</div>;
@@ -120,6 +122,7 @@ export default function GroupPage({ params }: { params: Promise<{ groupId: strin
   return (
     <div className="min-h-screen p-2 md:p-6 font-sans bg-slate-50 text-slate-800" dir="rtl">
       <AuthModal isOpen={showAuthModal} onClose={() => setShowAuthModal(false)} />
+      <HelpModal isOpen={showHelpModal} onClose={() => setShowHelpModal(false)} defaultGuideId={activeTab} />
       <div className="max-w-3xl mx-auto">
         <header className="mb-6 mt-4 flex flex-col sm:flex-row justify-between items-center gap-4 bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
           <div className="text-center sm:text-right">
@@ -127,7 +130,7 @@ export default function GroupPage({ params }: { params: Promise<{ groupId: strin
             <div className="text-sm text-slate-500 flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-2">
               <span>{players.length} שחקנים רשומים</span>
               <div className="flex items-center gap-2">
-                <span className="bg-slate-100 text-slate-400 px-1.5 rounded text-xs font-mono">v1.6</span>
+                <span className="bg-slate-100 text-slate-400 px-1.5 rounded text-xs font-mono">v1.7</span>
                 <a href="mailto:erezbashan@gmail.com?subject=משוב על מערכת כוחות" className="text-blue-500 hover:text-blue-700 text-xs font-bold underline">
                   שלח משוב
                 </a>
@@ -135,7 +138,10 @@ export default function GroupPage({ params }: { params: Promise<{ groupId: strin
             </div>
           </div>
           
-          <div className="flex gap-2">
+          <div className="flex flex-wrap justify-center gap-2">
+            <button onClick={() => setShowHelpModal(true)} className="bg-slate-100 text-slate-700 px-3.5 py-2 rounded-xl font-bold flex items-center gap-1.5 hover:bg-slate-200 text-sm">
+              <HelpCircle size={16} /> עזרה
+            </button>
             <button onClick={copyLink} className="bg-slate-100 text-slate-700 px-4 py-2 rounded-xl font-bold flex items-center gap-2 hover:bg-slate-200 text-sm">
               <Share2 size={16} /> שתף
             </button>

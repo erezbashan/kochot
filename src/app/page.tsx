@@ -4,8 +4,9 @@ import { useState, useEffect } from 'react';
 import { useAuth } from '@/hooks/useAuth';
 import { createGroup, getUserGroups, Group } from '@/lib/firestore';
 import { useRouter } from 'next/navigation';
-import { Users, LogIn, Plus, ArrowLeft } from 'lucide-react';
+import { Users, LogIn, Plus, ArrowLeft, HelpCircle } from 'lucide-react';
 import AuthModal from '@/components/AuthModal';
+import HelpModal from '@/components/HelpModal';
 import toast from 'react-hot-toast';
 
 export default function LandingPage() {
@@ -14,6 +15,7 @@ export default function LandingPage() {
   const [newGroupName, setNewGroupName] = useState('');
   const [creating, setCreating] = useState(false);
   const [showAuthModal, setShowAuthModal] = useState(false);
+  const [showHelpModal, setShowHelpModal] = useState(false);
   const router = useRouter();
 
   useEffect(() => {
@@ -44,6 +46,7 @@ export default function LandingPage() {
   return (
     <div className="min-h-screen p-6 font-sans bg-slate-50 text-slate-800" dir="rtl">
       <AuthModal isOpen={showAuthModal} onClose={() => setShowAuthModal(false)} />
+      <HelpModal isOpen={showHelpModal} onClose={() => setShowHelpModal(false)} />
       <div className="max-w-2xl mx-auto mt-10">
         <header className="mb-10 text-center">
           <div className="inline-flex items-center justify-center bg-blue-100 p-4 rounded-3xl mb-4">
@@ -51,6 +54,14 @@ export default function LandingPage() {
           </div>
           <h1 className="text-5xl font-black text-slate-900 mb-2 tracking-tight">כוחות</h1>
           <p className="text-slate-500 text-lg font-medium">המערכת החכמה לחלוקת קבוצות ספורט</p>
+          <button
+            type="button"
+            onClick={() => setShowHelpModal(true)}
+            className="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-white border border-slate-200 px-4 py-2 text-sm font-bold text-slate-700 shadow-sm hover:bg-slate-100 transition-colors"
+          >
+            <HelpCircle size={16} className="text-blue-600" />
+            <span>עזרה — איך זה עובד?</span>
+          </button>
         </header>
 
         <div className="bg-white p-8 rounded-3xl shadow-xl border border-slate-100">
