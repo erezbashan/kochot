@@ -7,6 +7,7 @@ import { useRouter } from 'next/navigation';
 import { Users, LogIn, Plus, ArrowLeft, HelpCircle } from 'lucide-react';
 import AuthModal from '@/components/AuthModal';
 import HelpModal from '@/components/HelpModal';
+import FirstVisitGuideBanner from '@/components/FirstVisitGuideBanner';
 import toast from 'react-hot-toast';
 
 export default function LandingPage() {
@@ -63,6 +64,12 @@ export default function LandingPage() {
             <span>עזרה — איך זה עובד?</span>
           </button>
         </header>
+
+        <FirstVisitGuideBanner
+          guideId="settings"
+          headingOverride="פעם ראשונה כאן?"
+          onWatch={() => setShowHelpModal(true)}
+        />
 
         <div className="bg-white p-8 rounded-3xl shadow-xl border border-slate-100">
           {!user ? (

@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from 'react';
 import { HelpCircle, PlayCircle, X } from 'lucide-react';
+import { markGuideSeen } from '@/lib/seenGuides';
 
 export interface HelpGuide {
   id: string;
@@ -124,6 +125,12 @@ export default function HelpModal({ isOpen, onClose, defaultGuideId }: HelpModal
       dialog.close();
     }
   }, [isOpen]);
+
+  useEffect(() => {
+    if (isOpen && selectedGuideId) {
+      markGuideSeen(selectedGuideId);
+    }
+  }, [isOpen, selectedGuideId]);
 
   // Fallback light-dismiss for browsers without native <dialog closedby="any"> (e.g. Safari)
   useEffect(() => {
