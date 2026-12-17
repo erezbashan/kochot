@@ -5,6 +5,7 @@ import { HelpCircle, PlayCircle, X } from 'lucide-react';
 
 export interface HelpGuide {
   id: string;
+  shortLabel: string;
   title: string;
   subtitle: string;
   videoSrc: string;
@@ -17,8 +18,9 @@ export interface HelpGuide {
 export const HELP_GUIDES: HelpGuide[] = [
   {
     id: 'teams',
+    shortLabel: 'עשה כוחות',
     title: 'עשה כוחות — חלוקה ל-2 קבוצות',
-    subtitle: 'סרטון קצר המדגים בנייד איך בוחרים שחקנים ומקבלים שתי קבוצות מאוזנות',
+    subtitle: 'בחירת שחקנים, הוספת אורח וחלוקה מאוזנת לקבוצה לבנה ושחורה',
     videoSrc: '/guides/make-teams.mp4',
     posterSrc: '/guides/make-teams-poster.jpg',
     width: 390,
@@ -28,6 +30,52 @@ export const HELP_GUIDES: HelpGuide[] = [
       'הגיע אורח? גוללים ל"הוספת אורח", מזינים שם וציון משוער (0–100), לוחצים "הוסף" ומסמנים אותו ברשימה.',
       'מקישים על "עשה כוחות" לקבלת קבוצה לבנה ושחורה מאוזנות.',
       'רוצים לשנות? סוגרים, מקישים שוב על שחקן כדי לבטל או להחליף שחקנים, ולוחצים שוב "עשה כוחות".',
+    ],
+  },
+  {
+    id: 'rebalance',
+    shortLabel: 'איזון מחדש',
+    title: 'איזון מחדש — הצעת חילוף בין הקבוצות',
+    subtitle: 'שיבוץ הקבוצות הנוכחיות וקבלת המלצה לחילוף שמאזן את המשחק',
+    videoSrc: '/guides/rebalance.mp4',
+    posterSrc: '/guides/rebalance-poster.jpg',
+    width: 390,
+    height: 844,
+    steps: [
+      'מקישים על השחקנים כדי לשבץ אותם: הקשה 1 = לבן, הקשה 2 = שחור, הקשה 3 = ספסל.',
+      'מקישים על "הצע חילוף לאיזון קבוצות אלו" לקבלת המלצה לחילוף.',
+      'החילוף מתעדכן אוטומטית ברשימות הקבוצות למטה, ואפשר להמשיך לשנות ידנית בלחיצה.',
+    ],
+  },
+  {
+    id: 'subs',
+    shortLabel: 'עליה מהספסל',
+    title: 'עליה מהספסל — שיבוץ הוגן של מחליפים',
+    subtitle: 'סימון הקבוצות שעל המגרש והעולים מהספסל לקבלת חלוקה הוגנת',
+    videoSrc: '/guides/bench-subs.mp4',
+    posterSrc: '/guides/bench-subs-poster.jpg',
+    width: 390,
+    height: 844,
+    steps: [
+      'מסמנים מי משחק כרגע: הקשה 1 = עולה מהספסל (סגול), הקשה 2 = לבן, הקשה 3 = שחור.',
+      'מקישים פעם אחת על השחקנים שיושבים על הספסל ועולים למשחק כדי לסמן אותם ב"עולה".',
+      'מקישים על "הצע חלוקה הוגנת לעולים מהספסל" — המערכת תציג לאיזו קבוצה כל עולה מצטרף ותעדכן את הקבוצות.',
+    ],
+  },
+  {
+    id: 'players_rank',
+    shortLabel: 'שחקנים ודירוג',
+    title: 'שחקנים — איך מדרגים את הקבוצה',
+    subtitle: 'בחירת השם שלכם, גרירה לסידור השחקנים ודילוג על מי שלא מכירים',
+    videoSrc: '/guides/players-ranking.mp4',
+    posterSrc: '/guides/players-ranking-poster.jpg',
+    width: 390,
+    height: 844,
+    steps: [
+      'בוחרים את השם שלכם בתיבה "מי אתה?" כדי לטעון את רשימת השחקנים.',
+      'גוררים את השחקנים למעלה ולמטה מהטוב ביותר למעלה (בנייד גוללים נוח בצד ימין).',
+      'לא מכירים שחקן? מקישים "לא מכיר" כדי לדלג עליו — תמיד אפשר להחזיר אותו למטה בלחיצה על +.',
+      'בסיום מקישים על "שמור דירוג". אפשר גם להוסיף שחקן קבוע חדש בתיבה העליונה.',
     ],
   },
 ];
@@ -145,7 +193,7 @@ export default function HelpModal({ isOpen, onClose, defaultGuideId }: HelpModal
 
         <div className="overflow-y-auto p-4 space-y-4">
           {HELP_GUIDES.length > 1 && (
-            <div className="flex flex-wrap gap-2">
+            <div className="grid grid-cols-2 gap-2">
               {HELP_GUIDES.map((guide) => {
                 const isSelected = guide.id === activeGuide.id;
                 return (
@@ -153,14 +201,14 @@ export default function HelpModal({ isOpen, onClose, defaultGuideId }: HelpModal
                     key={guide.id}
                     type="button"
                     onClick={() => handleSwitchGuide(guide.id)}
-                    className={`flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold transition-colors ${
+                    className={`flex items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition-colors ${
                       isSelected
                         ? 'bg-blue-600 text-white shadow-sm'
-                        : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                        : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                     }`}
                   >
-                    <PlayCircle size={14} />
-                    <span>{guide.title}</span>
+                    <PlayCircle size={15} className="shrink-0" />
+                    <span>{guide.shortLabel}</span>
                   </button>
                 );
               })}
